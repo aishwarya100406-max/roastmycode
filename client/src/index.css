@@ -1,0 +1,52 @@
+/* highlight.js theme — must precede @tailwind per CSS @import rules */
+@import 'highlight.js/styles/atom-one-dark.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-100 antialiased;
+  margin: 0;
+}
+
+/* react-simple-code-editor: keep textarea + highlight layer aligned */
+.code-editor textarea {
+  outline: none;
+}
+.code-editor pre {
+  margin: 0;
+}
+
+/* Styling for the rendered markdown review */
+.review-md h2 {
+  @apply mt-6 mb-2 text-lg font-bold text-orange-400 border-b border-zinc-800 pb-1;
+}
+.review-md h2:first-child {
+  @apply mt-0;
+}
+.review-md p {
+  @apply my-2 leading-relaxed text-zinc-300;
+}
+.review-md ul {
+  @apply my-2 ml-5 list-disc space-y-1 text-zinc-300;
+}
+.review-md ol {
+  @apply my-2 ml-5 list-decimal space-y-1 text-zinc-300;
+}
+.review-md code {
+  @apply rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-sm text-orange-300;
+}
+.review-md pre {
+  @apply my-3 overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-900 p-4;
+}
+.review-md pre code {
+  @apply bg-transparent p-0 text-sm text-zinc-100;
+}
+.review-md strong {
+  @apply font-semibold text-zinc-100;
+}

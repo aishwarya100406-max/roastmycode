@@ -1,0 +1,17 @@
+# Render Blueprint — single web service that builds the React client and
+# serves it from the Express backend.
+services:
+  - type: web
+    name: roastmycode
+    runtime: node
+    plan: free
+    # Install both workspaces and build the client.
+    buildCommand: npm install --prefix server && npm install --prefix client && npm run build --prefix client
+    startCommand: npm start --prefix server
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: 20
