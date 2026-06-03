@@ -10,7 +10,9 @@ function client() {
   if (!process.env.GROQ_API_KEY) {
     throw new Error('GROQ_API_KEY is not configured');
   }
-  if (!_groq) _groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+  // .trim() guards against a stray newline/space in the env var, which would
+  // otherwise make "Bearer <key>" an illegal HTTP header value.
+  if (!_groq) _groq = new Groq({ apiKey: process.env.GROQ_API_KEY.trim() });
   return _groq;
 }
 
