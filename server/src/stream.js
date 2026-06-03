@@ -26,7 +26,10 @@ export async function pipeStream(res, { makeStream, headers = {}, onComplete }) 
       }
     }
   } catch (err) {
-    console.error('Stream error:', err.message);
+    // Surface the real root cause — the SDK collapses network failures into a
+    // generic "Connection error.", so log status + the underlying cause.
+    const cause = err.cause?.code || err.cause?.message || '';
+    console.error('Stream error:', err.status || '', err.name || '', err.message, cause);
     res.write('\n\n_[The response was cut short due to an AI service error.]_');
   }
 
